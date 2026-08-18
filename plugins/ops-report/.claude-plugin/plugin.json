@@ -1,0 +1,35 @@
+{
+  "name": "ops-report",
+  "displayName": "GPU 运营报表",
+  "version": "1.0.0",
+  "description": "把 GPU 运营报表接进 Claude Code：按租户查用量、闲置率、Token 消耗，或导出 Excel。只读，服务没有写权限。",
+  "author": { "name": "Zettabyte", "email": "chrisz@zettabyte.space" },
+  "repository": "https://github.com/zettabyte-inc/claude-plugins",
+  "keywords": ["gpu", "report", "ops", "mcp"],
+
+  "userConfig": {
+    "token": {
+      "type": "string",
+      "title": "访问令牌",
+      "description": "向服务维护者索取，走密码管理器传递。输入会打码，存进系统钥匙串而不是明文配置文件。",
+      "sensitive": true,
+      "required": true
+    },
+    "url": {
+      "type": "string",
+      "title": "服务地址",
+      "description": "一般不用改。只在连测试环境时才需要改。",
+      "default": "https://ops-report.zettabyte.space/mcp"
+    }
+  },
+
+  "mcpServers": {
+    "ops-report": {
+      "type": "http",
+      "url": "${user_config.url}",
+      "headers": {
+        "Authorization": "Bearer ${user_config.token}"
+      }
+    }
+  }
+}
