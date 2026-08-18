@@ -26,25 +26,40 @@ Claude Code 的插件 marketplace。目前一个插件:`ops-report`。
 
 ### 安装（Claude Code）
 
+**斜杠命令只在终端里的 Claude Code CLI 可用。** 桌面版 Code 标签页不认 `/plugin`，
+会回 `isn't available in this environment` —— 那类"打开面板"的命令在 Code 标签页里不提供。
+
+**终端（Claude Code CLI）**
+
 ```
 /plugin marketplace add zettabyte-inc/claude-plugins
 /plugin install ops-report@zettabyte
 ```
 
-启用时会提示两个字段：
+启用时提示两个字段：**访问令牌**（向服务维护者索取，输入打码，存进系统钥匙串）和
+**服务地址**（已预填）。
 
-| 字段 | 说明 |
-|---|---|
-| **访问令牌** | 向服务维护者索取。输入打码，存进系统钥匙串，不落明文配置文件 |
-| **服务地址** | 已预填，一般不用改 |
-
-如果你的机器没有配 GitHub SSH key，第一条命令改用完整 HTTPS 地址：
+没配 GitHub SSH key 的话，第一条改用完整 HTTPS 地址 ——
+`owner/repo` 简写默认走 SSH：
 
 ```
 /plugin marketplace add https://github.com/zettabyte-inc/claude-plugins.git
 ```
 
-`owner/repo` 简写默认走 SSH，没有 key 会失败。
+**桌面版 Code 标签页**
+
+用输入框旁的 **`+` → Plugins → Add plugin**，不要用斜杠命令。
+
+**不想装插件？一条命令也行**
+
+```
+claude mcp add --transport http ops-report \
+  https://ops-report.zettabyte.space/mcp \
+  --header "Authorization: Bearer <令牌>" --scope user
+```
+
+写进 `~/.claude.json`，终端和桌面版 Code 标签页都读它。代价：令牌以**明文**存在那个文件里，
+而插件方式会放进系统钥匙串。
 
 ### 装完确认
 
@@ -69,7 +84,7 @@ Claude Code 的插件 marketplace。目前一个插件:`ops-report`。
 | 症状 | 处理 |
 |---|---|
 | **在 Chat / Cowork 里 Claude 说找不到 ops-report** | 这条路对远程 MCP 不通，见上面的表。需要管理员配组织级连接器 |
-| 装完 `/mcp` 里没有 | 重开一个会话;插件在会话启动时连接 |
+| 装完 `/mcp` 里没有 | 重开一个会话;插件在会话启动时连接。注意 `/mcp` 在桌面版 Code 标签页里也可能不可用，直接提问验证更可靠 |
 | 提示未授权 / 401 | 令牌错或粘贴时带了首尾空白。Claude Code 会提示 `Leading or trailing whitespace`,但不会自动去掉 |
 | 能连上但调用超时 | 先问维护者服务是否正常;导出大窗口本身较慢 |
 | `marketplace add` 失败 | 没有 SSH key 就用上面的完整 HTTPS 地址 |
