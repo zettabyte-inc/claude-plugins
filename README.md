@@ -12,27 +12,39 @@ Claude Code 的插件 marketplace。目前一个插件:`ops-report`。
 
 **只读。** 数据来自只读备库,这个服务没有写权限。
 
-### 安装
+### 先确认你要在哪里用 —— 这决定用哪种装法
+
+| 你用的界面 | 能用吗 | 怎么接 |
+|---|---|---|
+| **Claude Desktop 的 Chat / Cowork** | ❌ 这个插件不行 | 需要**管理员**在组织级加一个自定义连接器。找 Chris 要配置单 |
+| **Claude Code**（CLI 或桌面版 Code 标签页） | ✅ | 见下面的安装 |
+
+**为什么 Chat 里不行**（实测确认，非推测）：这个插件提供的是一个**远程 MCP 服务器**，而
+按 Claude 的扩展模型，远程 MCP 不能由普通成员自行添加 —— 只能由管理员通过组织级连接器或组织插件下发。
+表现是：插件能装上、开关能打开，但插件详情页显示「没有任何 skills 或 agents」，
+在 Chat 里问 Claude 也会说找不到 `ops-report`。这不是装错了，是这条路对远程 MCP 不通。
+
+### 安装（Claude Code）
 
 ```
 /plugin marketplace add zettabyte-inc/claude-plugins
 /plugin install ops-report@zettabyte
 ```
 
-启用时会提示两个字段:
+启用时会提示两个字段：
 
 | 字段 | 说明 |
 |---|---|
-| **访问令牌** | 向服务维护者索取。输入打码,存进系统钥匙串,不落明文配置文件 |
-| **服务地址** | 已预填,一般不用改 |
+| **访问令牌** | 向服务维护者索取。输入打码，存进系统钥匙串，不落明文配置文件 |
+| **服务地址** | 已预填，一般不用改 |
 
-如果你的机器没有配 GitHub SSH key,第一条命令改用完整 HTTPS 地址:
+如果你的机器没有配 GitHub SSH key，第一条命令改用完整 HTTPS 地址：
 
 ```
 /plugin marketplace add https://github.com/zettabyte-inc/claude-plugins.git
 ```
 
-`owner/repo` 简写默认走 SSH,没有 key 会失败。
+`owner/repo` 简写默认走 SSH，没有 key 会失败。
 
 ### 装完确认
 
@@ -56,6 +68,7 @@ Claude Code 的插件 marketplace。目前一个插件:`ops-report`。
 
 | 症状 | 处理 |
 |---|---|
+| **在 Chat / Cowork 里 Claude 说找不到 ops-report** | 这条路对远程 MCP 不通，见上面的表。需要管理员配组织级连接器 |
 | 装完 `/mcp` 里没有 | 重开一个会话;插件在会话启动时连接 |
 | 提示未授权 / 401 | 令牌错或粘贴时带了首尾空白。Claude Code 会提示 `Leading or trailing whitespace`,但不会自动去掉 |
 | 能连上但调用超时 | 先问维护者服务是否正常;导出大窗口本身较慢 |
