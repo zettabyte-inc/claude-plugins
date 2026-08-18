@@ -1,14 +1,23 @@
 {
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
   "name": "zettabyte",
-  "metadata": {
-    "description": "Zettabyte 的 Claude Code 插件",
-    "version": "1.0.0"
+  "version": "1.0.0",
+  "description": "Zettabyte 内部工具的 Claude Code 插件",
+  "owner": {
+    "name": "Zettabyte",
+    "email": "chrisz@zettabyte.space"
   },
   "plugins": [
     {
       "name": "ops-report",
+      "description": "GPU 运营报表（只读）。安装时提示填写访问令牌。",
+      "version": "1.0.0",
+      "author": {
+        "name": "Zettabyte",
+        "email": "chrisz@zettabyte.space"
+      },
       "source": "./plugins/ops-report",
-      "description": "GPU 运营报表（只读）。安装时提示填写访问令牌。"
+      "category": "productivity"
     }
   ]
 }
